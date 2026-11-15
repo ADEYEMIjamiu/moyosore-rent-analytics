@@ -1,0 +1,6 @@
+model,MAE_eur,MedAE_eur,MAPE_pct,R2_log,within_10pct
+District median baseline,258.3123,178.4266,21.5838,0.6893,32.1831
+Ridge regression,199.6658,126.7845,16.1889,0.8543,42.5584
+LightGBM (tuned),161.9371,98.8686,13.0975,0.8961,51.9345
+LightGBM without text features,167.7915,104.2844,13.7197,0.8871,49.3784
+"LightGBM, random 5-fold CV (optimistic)",145.5057,85.8754,11.5989,0.9182,56.8649
