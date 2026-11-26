@@ -1,100 +1,79 @@
-# Fair-Rent Prediction and Underpricing Detection in German Metropolitan Rental Markets
+# Rental Price Prediction and Identification of Underpriced Rental Listings in Berlin Using Machine Learning
 
-**Individual Project · BSc Data Science, AI & Digital Business · GISMA University of Applied Sciences**
+**Individual Project, BSc Data Science, AI & Digital Business, GISMA University of Applied Sciences**
 Author: Adeyemi Jamiu Adegbenro
 
-Business context: **[moyosore.de](https://moyosore.de)**, a rental-listing verification platform. Renters in Germany's
-tight city markets are targeted by fake adverts that lure them with rents far below market. This project builds the
-analytical core such a platform needs:
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ADEYEMIjamiu/moyosore-rent-analytics/blob/main/notebooks/Berlin_Rent_Prediction.ipynb)
 
-1. **Fair-rent model:** predicts the expected cold rent of a flat from its size, location (district) and features.
-2. **Market trend analysis:** a quality-adjusted (hedonic) rent index for Germany's "Big 7" cities, 2018-2020.
-3. **Underpricing detector:** flags listings priced far below their fair rent, explains *why* with SHAP, and filters
-   out legitimate cheap flats (social-housing WBS, flat swaps, senior housing).
+## Business context
 
-## Key results (temporal hold-out: trained on Sep 2018 to Oct 2019, tested on Feb 2020)
+[moyosore.de](https://moyosore.de) helps renters check rental listings before they commit. A rent far below the market level is a common warning sign, but an underpriced listing is not necessarily fraudulent. This project estimates the fair cold rent of a Berlin flat and uses the gap between actual and predicted rent to identify listings that deserve a closer look.
 
-| Model | MAE (€/month) | MAPE | R² (log) | Within ±10 % |
+## Objectives
+
+1. Clean, preprocess and explore Berlin rental listings.
+2. Build a baseline and compare it with Ridge Regression and LightGBM.
+3. Evaluate the models with MAE, RMSE, MAPE and R².
+4. Identify the most influential features with basic feature importance.
+5. Use actual versus predicted rent to identify potentially underpriced listings and discuss the limitations.
+
+## Results (test set: February 2020 listings, trained on September 2018 to October 2019)
+
+| Model | MAE (EUR) | RMSE (EUR) | MAPE | R² |
 |---|---|---|---|---|
-| District-median baseline | 258 | 21.6 % | 0.69 | 32 % |
-| Ridge regression | 200 | 16.2 % | 0.85 | 43 % |
-| **LightGBM (tuned)** | **162** | **13.1 %** | **0.90** | **52 %** |
+| Baseline (neighbourhood median) | 241 | 351 | 24.1 % | 0.78 |
+| Ridge Regression | 181 | 291 | 16.8 % | 0.85 |
+| **LightGBM** | **153** | **252** | **14.0 %** | **0.89** |
 
-| Underpricing detector (3 % injected listings, 35-65 % below market) | Precision | Recall | PR-AUC |
-|---|---|---|---|
-| **Model residual (ours)** | **0.60** | **0.90** | **0.84** |
-| City 5th-percentile rule | 0.33 | 0.69 | 0.57 |
-| Isolation Forest | 0.03 | 0.04 | 0.04 |
+* LightGBM reduces the mean absolute error by 36.5 % compared with the baseline.
+* Living space and neighbourhood are the most influential features, followed by construction year and number of rooms.
+* 81 of 2,653 test listings (3.1 %) ask at least 33 % less than their predicted rent. 4 of them mention a legitimate reason in the description (for example social housing), which leaves 77 for manual review.
 
-Quality-adjusted rents rose in every Big-7 city between Sep 2018 and Feb 2020 (Cologne +10.6 %, Berlin +5.0 %).
-Berlin's index stayed flat after mid-2019, which matches the timing of the Berlin rent freeze (*Mietendeckel*) reference date of 18 June 2019.
+## How to run
+
+**Google Colab (recommended):** click the badge above, then Runtime > Run all. The notebook downloads the data from Kaggle and takes about two minutes.
+
+**Locally:**
+
+```bash
+git clone https://github.com/ADEYEMIjamiu/moyosore-rent-analytics.git
+cd moyosore-rent-analytics
+pip install -r requirements.txt
+# optional: place immo_data.csv from Kaggle next to the notebook (see data/README.md)
+jupyter notebook notebooks/Berlin_Rent_Prediction.ipynb
+```
+
+All randomness is seeded (`RANDOM_STATE = 42`), so results are reproducible.
 
 ## Repository structure
 
 ```
 moyosore-rent-analytics/
-├── data/
-│   ├── README.md              # dataset URL, download steps, excluded columns
-│   ├── raw/                   # put immo_data.csv here (not committed)
-│   └── processed/             # cleaned Big-7 subset (generated)
-├── src/moyorent/
-│   ├── config.py              # every constant / threshold in one place
-│   ├── data.py                # loading, scoping, cleaning (with a logged audit trail)
-│   ├── features.py            # location encoding, German text flags, feature list
-│   ├── models.py              # baseline, ridge, LightGBM tuning, metrics, hedonic index
-│   ├── anomaly.py             # out-of-fold fair rent, flagging, injection experiment
-│   └── viz.py                 # consistent, colour-blind-safe figure style
-├── scripts/
-│   ├── run_pipeline.py        # end-to-end: produces every table and figure
-│   └── build_notebooks.py     # regenerates the walkthrough notebooks
 ├── notebooks/
-│   ├── 01_data_and_eda.ipynb
-│   ├── 02_modelling_and_explainability.ipynb
-│   └── 03_trends_and_anomaly_detection.ipynb
-├── reports/
-│   ├── figures/               # fig01 … fig08 (used in the report)
-│   ├── tables/                # 01 … 15 CSV result tables
-│   └── metrics.json
-├── tests/test_pipeline.py     # 7 unit tests (no dataset needed)
-└── requirements.txt
+│   └── Berlin_Rent_Prediction.ipynb   # full analysis, with outputs
+├── reports/figures/                    # charts exported from the notebook
+├── data/README.md                      # dataset source and download steps
+├── requirements.txt
+└── README.md
 ```
 
-## How to reproduce
+## Notebook contents
 
-```bash
-git clone https://github.com/ADEYEMIjamiu/moyosore-rent-analytics.git
-cd moyosore-rent-analytics
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 1. download immo_data.csv from Kaggle into data/raw/  (see data/README.md)
-# 2. run everything (≈ 6-7 min on a laptop)
-python scripts/run_pipeline.py
-# 3. optional: tests and notebooks
-pytest -q
-jupyter notebook notebooks/
-```
-
-All randomness is seeded (`RANDOM_STATE = 42`), so re-running gives identical numbers.
-
-## Method in brief
-
-- **Data:** [Apartment rental offers in Germany](https://www.kaggle.com/datasets/corrieaar/apartment-rental-offers-in-germany)
-  (ImmoScout24, 268,850 adverts). Scoped to the Big 7 cities → **30,168 listings, 285 district categories** after cleaning.
-- **Leakage control:** price-derived columns (`totalRent`, `baseRentRange`, `serviceCharge`, `heatingCosts`) are excluded;
-  duplicate re-posts removed; the test set is the *newest* scrape, so the model never sees the future.
-- **Target:** log(cold rent), since rent errors are proportional and the distribution is right-skewed.
-- **Models:** district-median baseline → ridge regression (one-hot) → LightGBM (native categoricals, 6-config CV grid,
-  early stopping).
-- **Explainability:** SHAP TreeExplainer: global importance plus a per-listing "reason card" for moderators.
-- **Trends:** hedonic regression per city with snapshot dummies; 200-sample bootstrap for 90 % intervals.
-- **Anomaly detection:** 5-fold out-of-fold fair rent for every listing; flag if rent is more than about 33 % below fair value;
-  evaluated by injecting synthetic underpriced listings into the hold-out set and comparing against two baselines.
+1. Setup and data loading
+2. Berlin selection and column choice (price columns that would leak the rent are excluded)
+3. Data cleaning with a logged audit trail
+4. Exploratory data analysis
+5. Feature engineering (location, size, building, amenities, description keywords)
+6. Time based train and test split
+7. Baseline, Ridge Regression and LightGBM (small cross validated grid)
+8. Model comparison
+9. Feature importance (LightGBM gain and permutation importance)
+10. Underpriced listing identification and fairness check by neighbourhood
+11. Limitations and summary
 
 ## Limitations
 
-- Asking rents, not contracted rents; data ends Feb 2020 (pre-COVID, pre-rent-cap ruling).
-- No real scam labels: the injection test measures sensitivity to *price* anomalies only.
-- Four time points limit how far the trend can be projected.
-
-See the report for the full discussion.
+* Asking rents, not signed contract rents.
+* Data ends in February 2020; the model must be retrained on current data before real use.
+* No fraud labels: the project identifies unusually cheap listings, not fraud.
+* Keyword matching on descriptions is simple and can miss legitimate reasons.

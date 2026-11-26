@@ -12,3 +12,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+immo_data.csv
+notebooks/immo_data.csv

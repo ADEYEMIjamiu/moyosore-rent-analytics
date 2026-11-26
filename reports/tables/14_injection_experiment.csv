@@ -1,4 +1,0 @@
-detector,precision,recall,F1,PR_AUC,flagged
-Model residual (ours),0.6000,0.8953,0.7185,0.8400,385
-City 5th-percentile rule,0.3272,0.6899,0.4439,0.5741,544
-Isolation Forest,0.0301,0.0388,0.0339,0.0391,332

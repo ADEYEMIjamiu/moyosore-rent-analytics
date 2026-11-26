@@ -13,10 +13,9 @@ https://www.kaggle.com/datasets/corrieaar/apartment-rental-offers-in-germany
 ## How to get it
 
 1. Sign in to Kaggle and download the dataset zip from the link above.
-2. Unzip and place `immo_data.csv` here: `data/raw/immo_data.csv`.
+2. Unzip and place `immo_data.csv` next to the notebook (in Colab: upload it with the file button). The notebook can also download it automatically with `kagglehub`.
 
-The raw file is not committed to Git because of its size and licence (see `.gitignore`).
-`python scripts/run_pipeline.py` writes the cleaned subset to `data/processed/big7_clean.csv.gz`.
+The raw file is not committed to Git because of its size and licence (see `.gitignore`). The project uses only the Berlin listings (10,406 before cleaning, 10,055 after).
 
 ## Columns deliberately excluded from modelling
 
