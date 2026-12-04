@@ -31,7 +31,7 @@ Author: Adeyemi Jamiu Adegbenro
 
 ## How to run
 
-**Google Colab (recommended):** click the badge above, then Runtime > Run all. The notebook downloads the data from Kaggle and takes about two minutes.
+**Google Colab (recommended):** click the badge above, then Runtime > Run all. The notebook finds the data automatically (uploaded file, Kaggle download, or Google Drive) and takes about two minutes.
 
 **Locally:**
 
@@ -60,7 +60,7 @@ moyosore-rent-analytics/
 ## Notebook contents
 
 1. Setup and data loading
-2. Berlin selection and column choice (price columns that would leak the rent are excluded)
+2. Berlin selection, attribute table and column choice (price columns that would leak the rent are excluded)
 3. Data cleaning with a logged audit trail
 4. Exploratory data analysis
 5. Feature engineering (location, size, building, amenities, description keywords)
@@ -69,7 +69,7 @@ moyosore-rent-analytics/
 8. Model comparison
 9. Feature importance (LightGBM gain and permutation importance)
 10. Underpriced listing identification and fairness check by neighbourhood
-11. Limitations and summary
+11. Limitations, summary and conclusion
 
 ## Limitations
 
