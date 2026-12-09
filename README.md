@@ -31,7 +31,7 @@ Author: Adeyemi Jamiu Adegbenro
 
 ## How to run
 
-**Google Colab (recommended):** click the badge above, then Runtime > Run all. The notebook finds the data automatically (uploaded file, Kaggle download, or Google Drive) and takes about two minutes.
+**Google Colab (recommended):** click the badge above, then Runtime > Run all. The notebook downloads the dataset from Kaggle automatically, so no manual upload is needed. A full run takes about three minutes.
 
 **Locally:**
 
@@ -39,7 +39,7 @@ Author: Adeyemi Jamiu Adegbenro
 git clone https://github.com/ADEYEMIjamiu/moyosore-rent-analytics.git
 cd moyosore-rent-analytics
 pip install -r requirements.txt
-# optional: place immo_data.csv from Kaggle next to the notebook (see data/README.md)
+# the notebook downloads immo_data.csv from Kaggle automatically on first run
 jupyter notebook notebooks/Berlin_Rent_Prediction.ipynb
 ```
 
@@ -51,7 +51,7 @@ All randomness is seeded (`RANDOM_STATE = 42`), so results are reproducible.
 moyosore-rent-analytics/
 ├── notebooks/
 │   └── Berlin_Rent_Prediction.ipynb   # full analysis, with outputs
-├── reports/figures/                    # charts exported from the notebook
+├── reports/figures/                    # charts used in the report
 ├── data/README.md                      # dataset source and download steps
 ├── requirements.txt
 └── README.md
